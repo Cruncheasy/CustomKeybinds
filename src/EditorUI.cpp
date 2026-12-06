@@ -277,14 +277,14 @@ struct $modify(EditorUI) {
     }
 
     // popups are frequently in use, and we don't want keybinds to interfere with them
-    bool isTopLevel() {
+        bool isTopLevel() {
         if (CCIMEDispatcher::sharedDispatcher()->hasDelegate()) return false;
 
-        if (auto handler = static_cast<CCKeyboardHandler*>(CCKeyboardDispatcher::get()->m_pDelegates->lastObject())) {
-            // fix the pointer for comparison
-            return static_cast<CCKeyboardDelegate*>(this) == handler->m_pDelegate;
-        }
-
+        // 2.209 removed the keyboard delegate list, so check for open popups instead
+        auto scene = CCDirector::sharedDirector()->getRunningScene();
+        if (!scene) return true;
+        if (scene->getChildByType<FLAlertLayer>(0)) return false;
+        if (scene->getChildByType<EditorPauseLayer>(0)) return false;
         return true;
     }
 
