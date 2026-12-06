@@ -1,4 +1,5 @@
 #include <Geode/binding/LevelEditorLayer.hpp>
+#include <Geode/binding/FLAlertLayer.hpp>
 #include <Geode/modify/EditorUI.hpp>
 #include <Geode/modify/EditorPauseLayer.hpp>
 #include <Geode/ui/GeodeUI.hpp>
@@ -277,7 +278,7 @@ struct $modify(EditorUI) {
     }
 
     // popups are frequently in use, and we don't want keybinds to interfere with them
-        bool isTopLevel() {
+    bool isTopLevel() {
         if (CCIMEDispatcher::sharedDispatcher()->hasDelegate()) return false;
 
         // 2.209 removed the keyboard delegate list, so check for open popups instead
